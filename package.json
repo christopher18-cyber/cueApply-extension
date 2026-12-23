@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "vite build",
-    "typecheck": "tsc --noEmit"
-  },
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build && node -e \"require('fs').copyFileSync('manifest.json','dist/manifest.json')\""
+},
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

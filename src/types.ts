@@ -20,3 +20,16 @@ export interface AutofillReport {
   progress: number;
   steps: FillStep[];
 }
+
+
+export interface PendingHandoff {
+  applicationId: string;
+  jobTitle: string;
+  company: string;
+  applyUrl: string;
+  pdfUrl: string;
+  resumeFilename: string;
+  profile: CandidateProfile;
+  answers?: Record<string, string>;
+  createdAt: number;
+}

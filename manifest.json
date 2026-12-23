@@ -1,31 +1,13 @@
 {
   "manifest_version": 3,
   "name": "CueApply Companion",
-  "version": "0.1.0",
-  "description": "Autofill job applications and hand off tailored CueApply resumes.",
-  "permissions": ["sidePanel", "storage", "tabs", "downloads"],
-  "host_permissions": [
-    "https://jobs.ashbyhq.com/*",
-    "https://boards.greenhouse.io/*",
-    "https://job-boards.greenhouse.io/*",
-    "http://127.0.0.1:8007/*",
-    "http://localhost:8007/*"
-  ],
-  "side_panel": {
-    "default_path": "sidepanel.html"
-  },
-  "action": {
-    "default_title": "Open CueApply Companion"
-  },
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
+  "version": "0.3.0",
+  "description": "Autofill job applications with a resume written for each job.",
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["http://127.0.0.1:8007/*", "http://localhost:8007/*"],
+  "action": { "default_title": "Open CueApply on this page" },
+  "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [
-    {
-      "matches": ["https://jobs.ashbyhq.com/*"],
-      "js": ["ashby.js"],
-      "run_at": "document_idle"
-    }
+    { "matches": ["http://localhost:5173/*", "http://127.0.0.1:5173/*"], "js": ["bridge.js"] }
   ]
 }
